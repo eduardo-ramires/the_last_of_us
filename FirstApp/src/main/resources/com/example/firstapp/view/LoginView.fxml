@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.firstapp.controller.LoginController"
+      alignment="CENTER" spacing="10" prefWidth="360" prefHeight="260">
+
+    <padding><Insets topRightBottomLeft="20"/></padding>
+
+    <Label text="Museu Treze de Maio" style="-fx-font-size: 18; -fx-font-weight: bold;"/>
+    <Label text="Módulo de Notícias"/>
+
+    <TextField fx:id="txtEmail" promptText="E-mail"/>
+    <PasswordField fx:id="txtSenha" promptText="Senha" onAction="#onEntrar"/>
+
+    <Button text="Entrar" onAction="#onEntrar" defaultButton="true"/>
+</VBox>

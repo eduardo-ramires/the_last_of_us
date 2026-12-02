@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.firstapp.controller.MenuController"
+      alignment="CENTER" spacing="10" prefWidth="320">
+
+    <padding><Insets topRightBottomLeft="20"/></padding>
+
+    <Label fx:id="lblUsuario" style="-fx-font-weight: bold;"/>
+
+    <Button text="Feed de Notícias"        onAction="#onFeed"       maxWidth="Infinity"/>
+    <Button fx:id="btnNoticias"   text="Cadastro de Notícias"   onAction="#onNoticias"   maxWidth="Infinity"/>
+    <Button fx:id="btnCategorias" text="Cadastro de Categorias" onAction="#onCategorias" maxWidth="Infinity"/>
+    <Button fx:id="btnUsuarios"   text="Cadastro de Usuários"   onAction="#onUsuarios"   maxWidth="Infinity"/>
+    <Button text="Meus Dados"              onAction="#onMeusDados"  maxWidth="Infinity"/>
+    <Button text="Sair"                    onAction="#onSair"       maxWidth="Infinity"/>
+</VBox>

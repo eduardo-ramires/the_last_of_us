@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.firstapp.controller.FeedController"
+            prefWidth="900" prefHeight="500">
+
+    <top>
+        <ToolBar>
+            <Label text="Categoria:"/>
+            <ComboBox fx:id="cbCategoria"/>
+            <TextField fx:id="txtBusca" promptText="Buscar por palavra-chave" onAction="#onBuscar" prefWidth="250"/>
+            <Button text="Buscar" onAction="#onBuscar"/>
+            <Button text="Limpar" onAction="#onLimpar"/>
+            <Separator/>
+            <Button text="Ler notícia" onAction="#onLer"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <TableView fx:id="table">
+            <columns>
+                <TableColumn fx:id="colDestaque"  text="★"         prefWidth="35"/>
+                <TableColumn fx:id="colData"      text="Data"      prefWidth="90"/>
+                <TableColumn fx:id="colTitulo"    text="Título"    prefWidth="260"/>
+                <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="120"/>
+                <TableColumn fx:id="colResumo"    text="Resumo"    prefWidth="380"/>
+            </columns>
+        </TableView>
+    </center>
+</BorderPane>

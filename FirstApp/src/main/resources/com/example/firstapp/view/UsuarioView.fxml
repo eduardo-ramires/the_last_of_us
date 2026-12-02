@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.firstapp.controller.UsuarioController"
+            prefWidth="780" prefHeight="480">
+
+    <top>
+        <ToolBar>
+            <Button text="Novo" onAction="#onNovo"/>
+            <Button text="Salvar" onAction="#onSalvar"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <TableView fx:id="table" prefHeight="300">
+            <columns>
+                <TableColumn fx:id="colId"     text="ID"     prefWidth="50"/>
+                <TableColumn fx:id="colNome"   text="Nome"   prefWidth="230"/>
+                <TableColumn fx:id="colEmail"  text="E-mail" prefWidth="250"/>
+                <TableColumn fx:id="colPerfil" text="Perfil" prefWidth="100"/>
+                <TableColumn fx:id="colAtivo"  text="Ativo"  prefWidth="70"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets topRightBottomLeft="10"/></padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+            </columnConstraints>
+
+            <!-- Linha 1 -->
+            <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtId" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
+
+            <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtNome" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <!-- Linha 2 -->
+            <Label text="E-mail:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtEmail" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Senha:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <PasswordField fx:id="txtSenha" promptText="em branco = não alterar" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <!-- Linha 3 -->
+            <Label text="Perfil:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbPerfil" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Ativo:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <CheckBox fx:id="chkAtivo" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+        </GridPane>
+    </bottom>
+</BorderPane>

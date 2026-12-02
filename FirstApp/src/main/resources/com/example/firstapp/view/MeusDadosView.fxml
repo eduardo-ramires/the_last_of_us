@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.firstapp.controller.MeusDadosController"
+            prefWidth="420">
+
+    <top>
+        <ToolBar>
+            <Button text="Salvar" onAction="#onSalvar"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets topRightBottomLeft="10"/></padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="65"/>
+            </columnConstraints>
+
+            <Label text="Nome:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtNome" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="E-mail:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtEmail" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Nova senha:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="txtSenha" promptText="em branco = não alterar" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Confirmar senha:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="txtConfirmar" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+    </center>
+</BorderPane>

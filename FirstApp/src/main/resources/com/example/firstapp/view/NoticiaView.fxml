@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.firstapp.controller.NoticiaController"
+            prefWidth="900" prefHeight="680">
+
+    <top>
+        <ToolBar>
+            <Button text="Novo" onAction="#onNovo"/>
+            <Button text="Salvar" onAction="#onSalvar"/>
+            <Button text="Excluir" onAction="#onExcluir"/>
+        </ToolBar>
+    </top>
+
+    <center>
+        <TableView fx:id="table" prefHeight="250">
+            <columns>
+                <TableColumn fx:id="colId"        text="ID"        prefWidth="50"/>
+                <TableColumn fx:id="colDestaque"  text="★"         prefWidth="35"/>
+                <TableColumn fx:id="colTitulo"    text="Título"    prefWidth="300"/>
+                <TableColumn fx:id="colCategoria" text="Categoria" prefWidth="120"/>
+                <TableColumn fx:id="colAutor"     text="Autor"     prefWidth="140"/>
+                <TableColumn fx:id="colSituacao"  text="Situação"  prefWidth="100"/>
+                <TableColumn fx:id="colData"      text="Publicação" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <GridPane hgap="10" vgap="10">
+            <padding><Insets topRightBottomLeft="10"/></padding>
+
+            <columnConstraints>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+                <ColumnConstraints percentWidth="15"/>
+                <ColumnConstraints percentWidth="35"/>
+            </columnConstraints>
+
+            <!-- Linha 1 -->
+            <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtId" GridPane.rowIndex="0" GridPane.columnIndex="1" editable="false"/>
+
+            <Label text="Título:" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+            <TextField fx:id="txtTitulo" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+            <!-- Linha 2 -->
+            <Label text="Categoria:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <ComboBox fx:id="cbCategoria" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Situação:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+            <ComboBox fx:id="cbSituacao" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+            <!-- Linha 3 -->
+            <Label text="Data publicação:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="dpData" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <Label text="Destaque:" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+            <CheckBox fx:id="chkDestaque" text="Exibir no topo do feed" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+            <!-- Linha 4 -->
+            <Label text="Imagem de capa:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <HBox spacing="5" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.columnSpan="3">
+                <TextField fx:id="txtImagem" editable="false" HBox.hgrow="ALWAYS"/>
+                <Button text="Escolher..." onAction="#onEscolherImagem"/>
+            </HBox>
+
+            <!-- Linha 5 -->
+            <Label text="Resumo:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+            <TextField fx:id="txtResumo" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+
+            <!-- Linha 6 -->
+            <Label text="Texto:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+            <TextArea fx:id="txtTexto" wrapText="true" prefRowCount="6" GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+        </GridPane>
+    </bottom>
+</BorderPane>
