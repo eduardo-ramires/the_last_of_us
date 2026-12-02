@@ -7,13 +7,13 @@ public class Noticia {
     private String titulo;
     private String resumo;
     private String texto;
-    private String imagemCapa;      // caminho do arquivo da imagem
+    private String imagemCapa;
     private Integer categoriaId;
-    private String categoriaNome;   // vem do JOIN (só leitura)
+    private String categoriaNome;
     private Integer autorId;
-    private String autorNome;       // vem do JOIN (só leitura)
+    private String autorNome;
     private LocalDate dataPublicacao;
-    private String situacao;        // "RASCUNHO", "PUBLICADA" ou "ARQUIVADA"
+    private String situacao;
     private boolean destaque;
 
     public Noticia() {}

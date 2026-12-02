@@ -82,7 +82,7 @@ public class UsuarioController {
 
             validar(nome, email, senha, perfil, id == null);
 
-            // o admin não pode desativar a si mesmo (senão ninguém mais entra)
+            // o admin não pode desativar a si mesmo
             if (id != null && id.equals(Sessao.usuarioLogado.getId()) && !chkAtivo.isSelected())
                 throw new IllegalArgumentException("Você não pode desativar o seu próprio usuário.");
 
@@ -92,7 +92,7 @@ public class UsuarioController {
                 dao.inserir(u, senha);
             } else {
                 dao.atualizar(u);
-                if (!senha.isEmpty()) dao.alterarSenha(u.getId(), senha); // só troca se digitou
+                if (!senha.isEmpty()) dao.alterarSenha(u.getId(), senha);
             }
 
             recarregarTabela();

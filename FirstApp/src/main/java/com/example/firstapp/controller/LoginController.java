@@ -40,7 +40,7 @@ public class LoginController {
 
             Sessao.usuarioLogado = u;
             Janela.abrir("MenuView.fxml", "Museu Treze de Maio - Notícias");
-            ((Stage) txtEmail.getScene().getWindow()).close(); // fecha o login
+            ((Stage) txtEmail.getScene().getWindow()).close();
         } catch (SQLException e) {
             showError("Banco de dados", e.getMessage());
         }

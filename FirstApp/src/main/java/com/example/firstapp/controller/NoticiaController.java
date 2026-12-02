@@ -15,7 +15,6 @@ import java.io.File;
 import java.sql.SQLException;
 import java.time.LocalDate;
 
-// Tela do EDITOR/ADMIN: cadastra, edita e publica notícias
 public class NoticiaController {
 
     @FXML private TextField txtId;
@@ -82,7 +81,6 @@ public class NoticiaController {
         txtResumo.setText(n.getResumo());
         txtTexto.setText(n.getTexto());
         txtImagem.setText(n.getImagemCapa());
-        // seleciona a categoria da notícia no combo (pelo id)
         cbCategoria.setValue(null);
         for (Categoria c : cbCategoria.getItems()) {
             if (c.getId().equals(n.getCategoriaId())) cbCategoria.setValue(c);
@@ -130,7 +128,7 @@ public class NoticiaController {
             n.setTexto(texto);
             n.setImagemCapa(imagem.isEmpty() ? null : imagem);
             n.setCategoriaId(categoria.getId());
-            n.setAutorId(Sessao.usuarioLogado.getId()); // autor = quem está logado (só no cadastro)
+            n.setAutorId(Sessao.usuarioLogado.getId()); // autor = quem está logado
             n.setDataPublicacao(dpData.getValue());
             n.setSituacao(situacao);
             n.setDestaque(chkDestaque.isSelected());

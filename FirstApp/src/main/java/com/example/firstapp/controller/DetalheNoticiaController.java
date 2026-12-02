@@ -9,7 +9,7 @@ import javafx.scene.image.ImageView;
 
 import java.io.File;
 
-// Visualização completa de uma notícia do feed
+// Visualização completa de uma notícia
 public class DetalheNoticiaController {
 
     @FXML private Label lblTitulo;
@@ -25,7 +25,6 @@ public class DetalheNoticiaController {
         lblResumo.setText(n.getResumo());
         txtTexto.setText(n.getTexto());
 
-        // imagem de capa: só mostra se o arquivo existir
         if (n.getImagemCapa() != null && new File(n.getImagemCapa()).exists()) {
             imgCapa.setImage(new Image(new File(n.getImagemCapa()).toURI().toString()));
         } else {

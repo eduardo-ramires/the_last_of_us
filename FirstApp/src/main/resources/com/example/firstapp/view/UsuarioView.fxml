@@ -51,7 +51,7 @@
             <TextField fx:id="txtEmail" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
             <Label text="Senha:" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
-            <PasswordField fx:id="txtSenha" promptText="em branco = não alterar" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+            <PasswordField fx:id="txtSenha" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
 
             <!-- Linha 3 -->
             <Label text="Perfil:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>

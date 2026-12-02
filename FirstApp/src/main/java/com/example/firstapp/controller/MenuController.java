@@ -22,7 +22,6 @@ public class MenuController {
         Usuario u = Sessao.usuarioLogado;
         lblUsuario.setText("Olá, " + u.getNome() + " (" + u.getPerfil() + ")");
 
-        // Permissões por perfil:
         // ADMIN  -> tudo
         // EDITOR -> notícias + feed + meus dados
         // LEITOR -> feed + meus dados
@@ -36,7 +35,7 @@ public class MenuController {
 
     private void mostrar(Button b, boolean visivel) {
         b.setVisible(visivel);
-        b.setManaged(visivel); // não deixa espaço vazio quando escondido
+        b.setManaged(visivel);
     }
 
     @FXML private void onFeed()       { Janela.abrir("FeedView.fxml", "Feed de Notícias"); }
@@ -48,7 +47,6 @@ public class MenuController {
     @FXML
     private void onSair() {
         Sessao.usuarioLogado = null;
-        // fecha todas as janelas abertas e volta para o login
         for (Window w : new ArrayList<>(Window.getWindows())) w.hide();
         Janela.abrir("LoginView.fxml", "Login");
     }

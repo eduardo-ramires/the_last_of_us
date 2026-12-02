@@ -67,7 +67,7 @@ public class NoticiaDAO {
         }
     }
 
-    // Todas as notícias (tela de cadastro)
+    // Todas as notícias
     public List<Noticia> listar() throws SQLException {
         final String sql = SELECT + "ORDER BY n.id DESC";
         List<Noticia> lista = new ArrayList<>();

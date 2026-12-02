@@ -13,7 +13,6 @@ public class UsuarioDAO {
     // Spring Security: gera e confere o hash BCrypt das senhas
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
-    // senhaTexto = senha digitada (texto puro); aqui ela vira hash antes de ir para o banco
     public void inserir(Usuario u, String senhaTexto) throws SQLException {
         final String sql = "INSERT INTO usuario (nome, email, senha, perfil, ativo) VALUES (?, ?, ?, ?, ?)";
         try (Connection conn = Db.getConnection();
@@ -30,7 +29,6 @@ public class UsuarioDAO {
         }
     }
 
-    // Atualiza os dados (sem mexer na senha)
     public void atualizar(Usuario u) throws SQLException {
         if (u.getId() == null) throw new SQLException("ID nulo para atualizar.");
         final String sql = "UPDATE usuario SET nome=?, email=?, perfil=?, ativo=? WHERE id=?";
@@ -55,7 +53,6 @@ public class UsuarioDAO {
         }
     }
 
-    // Retorna o usuário se e-mail e senha estiverem corretos; senão null
     public Usuario login(String email, String senhaTexto) throws SQLException {
         final String sql = "SELECT id, nome, email, senha, perfil, ativo FROM usuario WHERE email=?";
         try (Connection conn = Db.getConnection();

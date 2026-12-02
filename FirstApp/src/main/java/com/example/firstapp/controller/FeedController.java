@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-// Feed: só notícias PUBLICADAS, destaques no topo, mais recentes primeiro
+// Feed: só notícias PUBLICADAS
 public class FeedController {
 
     @FXML private ComboBox<Categoria> cbCategoria;
@@ -39,7 +39,6 @@ public class FeedController {
 
     @FXML
     public void initialize() {
-        // Combo de categorias com a opção "Todas" no início
         try {
             cbCategoria.getItems().add(TODAS);
             cbCategoria.getItems().addAll(categoriaDAO.listar());
@@ -48,7 +47,6 @@ public class FeedController {
             showError("Banco de dados", e.getMessage());
         }
 
-        // Tabela
         colDestaque.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(c.getValue().isDestaque() ? "★" : ""));
         colData.setCellValueFactory(c -> new javafx.beans.property.SimpleStringProperty(
                 c.getValue().getDataPublicacao() == null ? "" : formatar(c.getValue().getDataPublicacao())));

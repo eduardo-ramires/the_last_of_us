@@ -5,14 +5,6 @@ CREATE DATABASE IF NOT EXISTS bdaula01
 
 USE bdaula01;
 
--- Exemplo original (Pessoa)
-CREATE TABLE IF NOT EXISTS pessoa (
-    id      INT AUTO_INCREMENT PRIMARY KEY,
-    nome    VARCHAR(100) NOT NULL,
-    sexo    CHAR(1)      NOT NULL,   -- 'M' ou 'F'
-    idioma  VARCHAR(10)
-);
-
 -- ===== Módulo de Notícias - Museu Treze de Maio =====
 
 -- perfil: ADMIN, EDITOR ou LEITOR
